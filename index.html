@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi caso · WAMAD (muestra)</title>
+  <meta name="description" content="Muestra navegable de Mi caso, la app de seguimiento de casos de WAMAD. Datos ficticios.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f5257">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="encabezado">
+      <div class="monograma" aria-hidden="true">WM</div>
+      <div>
+        <div class="encabezado__titulo">Mi caso</div>
+        <div class="encabezado__sub">WAMAD · Extranjería en Barcelona</div>
+      </div>
+    </header>
+
+    <main class="contenido" id="contenido" tabindex="-1">
+
+      <!-- ===================== 1. INICIO ===================== -->
+      <section class="pantalla" id="pantalla-inicio" data-pantalla="inicio" aria-labelledby="t-inicio">
+        <div>
+          <h1 class="saludo" id="t-inicio">Hola, Camila</h1>
+          <p class="saludo__sub">Aquí ves en qué va tu caso, sin vueltas.</p>
+        </div>
+
+        <article class="tarjeta plan">
+          <div class="plan__cabecera">
+            <div class="monograma monograma--grande monograma--claro" aria-hidden="true">WM</div>
+            <h2 class="plan__titulo">Tu plan migratorio con WAMAD</h2>
+          </div>
+          <div class="plan__datos">
+            <div class="plan__dato">
+              <span class="plan__etiqueta">Trámite</span>
+              <span class="plan__valor">Arraigo socioformativo</span>
+            </div>
+            <div class="plan__dato">
+              <span class="plan__etiqueta">Estado actual</span>
+              <span class="estado">Requerimiento en curso · Paso 3 de 4</span>
+            </div>
+            <div class="plan__dato">
+              <span class="plan__etiqueta">Última novedad</span>
+              <span class="plan__valor" data-fecha="-1"></span>
+            </div>
+          </div>
+        </article>
+
+        <button type="button" class="aviso" data-ir="requerimiento">
+          <span class="aviso__icono" aria-hidden="true">!</span>
+          <span>
+            <span class="aviso__titulo">Tienes un requerimiento abierto</span>
+            <span class="aviso__texto" style="display:block">
+              Vence en <strong>10 días</strong> (<span data-fecha="10"></span>). Te decimos exactamente qué falta.
+            </span>
+            <span class="aviso__accion">Ver qué necesitamos →</span>
+          </span>
+        </button>
+
+        <section aria-labelledby="t-pasos">
+          <h2 class="titulo-seccion" id="t-pasos">Los 4 pasos de WAMAD</h2>
+          <ol class="pasos">
+            <li class="paso paso--hecho">
+              <span class="paso__numero" aria-hidden="true">1</span>
+              <span>
+                <span class="paso__nombre" style="display:block">Consulta estratégica</span>
+                <span class="paso__estado">Completado</span>
+              </span>
+            </li>
+            <li class="paso paso--hecho">
+              <span class="paso__numero" aria-hidden="true">2</span>
+              <span>
+                <span class="paso__nombre" style="display:block">Preparación</span>
+                <span class="paso__estado">Completado</span>
+              </span>
+            </li>
+            <li class="paso paso--actual" aria-current="step">
+              <span class="paso__numero" aria-hidden="true">3</span>
+              <span>
+                <span class="paso__nombre" style="display:block">Presentación y espera</span>
+                <span class="paso__estado">Estás aquí</span>
+              </span>
+            </li>
+            <li class="paso">
+              <span class="paso__numero" aria-hidden="true">4</span>
+              <span>
+                <span class="paso__nombre" style="display:block">Aprobación y próximos pasos</span>
+                <span class="paso__estado">Pendiente</span>
+              </span>
+            </li>
+          </ol>
+        </section>
+      </section>
+
+      <!-- ===================== 2. REQUERIMIENTO ===================== -->
+      <section class="pantalla" id="pantalla-requerimiento" data-pantalla="requerimiento" aria-labelledby="t-req">
+        <div>
+          <h1 class="saludo" id="t-req">Tu expediente</h1>
+          <p class="saludo__sub">Lo más reciente aparece primero.</p>
+        </div>
+
+        <div class="plazo" role="note">
+          <div class="plazo__dias"><strong>10</strong><span>días</span></div>
+          <div class="plazo__texto">
+            <strong>Plazo para responder el requerimiento</strong>
+            Vence el <span data-fecha="10"></span>. Mientras antes nos envíes lo que falta, mejor.
+          </div>
+        </div>
+
+        <ol class="linea">
+          <li class="hito hito--actual">
+            <span class="hito__punto" aria-hidden="true"></span>
+            <div class="hito__fecha" data-fecha="-1"></div>
+            <h2 class="hito__titulo">Tu equipo WAMAD revisó el requerimiento</h2>
+            <div class="tarjeta">
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué pasó</div>
+                <p>Leímos con calma el requerimiento de la Oficina de Extranjería de Barcelona. Piden completar tu expediente con dos documentos. Es algo habitual y tiene solución.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué sigue</div>
+                <p>Apenas tengamos tus documentos, preparamos la respuesta y la presentamos por ti.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué necesitamos de ti</div>
+                <p>Te decimos qué falta:</p>
+                <ul class="falta">
+                  <li>
+                    <span class="falta__marca" aria-hidden="true"></span>
+                    <span><span class="visualmente-oculto">Falta: </span>Certificado de matrícula actualizado de tu curso
+                      <span class="falta__nota">Pídelo en tu centro de estudios. Debe indicar horario y duración.</span></span>
+                  </li>
+                  <li>
+                    <span class="falta__marca" aria-hidden="true"></span>
+                    <span><span class="visualmente-oculto">Falta: </span>Certificado de empadronamiento histórico
+                      <span class="falta__nota">Lo emite el Ayuntamiento de Barcelona. Puede tardar unos días.</span></span>
+                  </li>
+                  <li class="listo">
+                    <span class="falta__marca" aria-hidden="true">✓</span>
+                    <span><span class="visualmente-oculto">Listo: </span>Copia completa del pasaporte
+                      <span class="falta__nota">Ya lo tenemos.</span></span>
+                  </li>
+                  <li class="listo">
+                    <span class="falta__marca" aria-hidden="true">✓</span>
+                    <span><span class="visualmente-oculto">Listo: </span>Comprobante de pago de la tasa 790
+                      <span class="falta__nota">Ya lo tenemos.</span></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito">
+            <span class="hito__punto" aria-hidden="true"></span>
+            <div class="hito__fecha" data-fecha="-3"></div>
+            <h2 class="hito__titulo">Llegó un requerimiento de Extranjería</h2>
+            <div class="tarjeta">
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué pasó</div>
+                <p>La Oficina de Extranjería nos notificó que necesita más información para seguir con tu solicitud. No es un rechazo.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué sigue</div>
+                <p>Tu equipo WAMAD lo revisa y te explica qué hay que hacer.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué necesitamos de ti</div>
+                <p>Nada por ahora.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito">
+            <span class="hito__punto" aria-hidden="true"></span>
+            <div class="hito__fecha" data-fecha="-41"></div>
+            <h2 class="hito__titulo">Presentamos tu solicitud</h2>
+            <div class="tarjeta">
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué pasó</div>
+                <p>Presentamos tu solicitud de arraigo socioformativo de forma electrónica.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué sigue</div>
+                <p>Extranjería estudia tu caso. Te avisamos de cualquier novedad.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué necesitamos de ti</div>
+                <p>Nada por ahora.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="hito">
+            <span class="hito__punto" aria-hidden="true"></span>
+            <div class="hito__fecha" data-fecha="-55"></div>
+            <h2 class="hito__titulo">Tu expediente quedó listo</h2>
+            <div class="tarjeta">
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué pasó</div>
+                <p>Revisamos todos tus documentos y armamos el expediente completo.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué sigue</div>
+                <p>Presentar la solicitud ante Extranjería.</p>
+              </div>
+              <div class="bloque">
+                <div class="bloque__etiqueta">Qué necesitamos de ti</div>
+                <p>Nada. ¡Gracias por enviarlo todo a tiempo!</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div>
+          <button type="button" class="boton" id="abrir-mensaje">Escribirnos</button>
+          <p class="texto-suave" style="text-align:center;font-size:14px;margin-top:8px">¿Tienes dudas sobre algún documento? Pregúntanos.</p>
+        </div>
+      </section>
+
+      <!-- ===================== 3. GLOSARIO ===================== -->
+      <section class="pantalla" id="pantalla-glosario" data-pantalla="glosario" aria-labelledby="t-glo">
+        <div>
+          <h1 class="saludo" id="t-glo">Glosario</h1>
+          <p class="saludo__sub">Las palabras que vas a escuchar en tu trámite, en simple.</p>
+        </div>
+
+        <div class="glosario">
+          <details class="termino">
+            <summary>TIE</summary>
+            <p>Tarjeta de Identidad de Extranjero. Es la tarjeta física que demuestra que vives legalmente en España. Se tramita después de que aprueban tu autorización.</p>
+          </details>
+          <details class="termino">
+            <summary>NIE</summary>
+            <p>Número de Identidad de Extranjero. Es tu número personal para cualquier trámite en España y no cambia, aunque renueves tu tarjeta.</p>
+          </details>
+          <details class="termino">
+            <summary>Requerimiento</summary>
+            <p>Es cuando Extranjería pide documentos o aclaraciones antes de decidir. No significa que te rechazaron: es la oportunidad de completar tu expediente dentro del plazo.</p>
+          </details>
+          <details class="termino">
+            <summary>Arraigo</summary>
+            <p>Autorización de residencia para quienes ya viven en España y demuestran un vínculo con el país. En el arraigo socioformativo, ese vínculo es la formación que estás cursando.</p>
+          </details>
+          <details class="termino">
+            <summary>Resolución</summary>
+            <p>Es la respuesta oficial de Extranjería a tu solicitud. Puede ser favorable o desfavorable; si no lo es, vemos contigo las opciones para recurrir.</p>
+          </details>
+          <details class="termino">
+            <summary>Cita de huellas</summary>
+            <p>Cita en la Policía para tomar tus huellas y tu foto. Es necesaria para emitir tu TIE y se pide después de una resolución favorable.</p>
+          </details>
+          <details class="termino">
+            <summary>Empadronamiento</summary>
+            <p>Inscribirte en el padrón, el registro del Ayuntamiento (la municipalidad) de quienes viven en cada domicilio. Sirve para demostrar desde cuándo vives en España.</p>
+          </details>
+          <details class="termino">
+            <summary>Tasa 790</summary>
+            <p>Formulario oficial para pagar las tasas de extranjería. Se paga en el banco o en línea, y el comprobante va en tu expediente.</p>
+          </details>
+        </div>
+
+        <a class="boton" href="#consultoria">Agenda una reunión con WAMAD</a>
+      </section>
+
+      <!-- ===================== 4. CONSULTORÍA ===================== -->
+      <section class="pantalla" id="pantalla-consultoria" data-pantalla="consultoria" aria-labelledby="t-con">
+        <div>
+          <h1 class="saludo" id="t-con">Agenda una reunión con WAMAD</h1>
+          <p class="saludo__sub">para analizar tu caso y definir tu estrategia migratoria.</p>
+        </div>
+
+        <div id="agenda">
+          <section class="tarjeta" aria-labelledby="t-horarios">
+            <h2 class="titulo-seccion" id="t-horarios">Próximos horarios disponibles</h2>
+            <div id="horarios"></div>
+            <p class="nota-zona">Hora de Barcelona. Reunión por videollamada de 30 minutos.</p>
+          </section>
+          <div style="margin-top:16px">
+            <button type="button" class="boton" id="confirmar-reunion" disabled>Agenda una reunión con WAMAD</button>
+            <p class="texto-suave" id="ayuda-horario" style="text-align:center;font-size:14px;margin-top:8px">Elige un horario para continuar.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta confirmacion" id="reunion-ok" hidden tabindex="-1">
+          <div class="confirmacion__icono" aria-hidden="true">✓</div>
+          <h2>Tu reunión con WAMAD está agendada</h2>
+          <p id="reunion-detalle"></p>
+          <p class="texto-suave" style="font-size:14px">Te enviaremos el enlace de la videollamada antes de la reunión.</p>
+          <button type="button" class="boton boton--secundario" id="cambiar-reunion">Cambiar horario</button>
+        </div>
+      </section>
+
+      <footer class="pie">Muestra con datos ficticios</footer>
+    </main>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="nav__item" href="#inicio" data-nav="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        Inicio
+      </a>
+      <a class="nav__item" href="#requerimiento" data-nav="requerimiento">
+        <span class="nav__punto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        Requerimiento
+      </a>
+      <a class="nav__item" href="#glosario" data-nav="glosario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg>
+        Glosario
+      </a>
+      <a class="nav__item" href="#consultoria" data-nav="consultoria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Consultoría
+      </a>
+    </nav>
+  </div>
+
+  <!-- Hoja para escribir un mensaje (no envía nada) -->
+  <div class="hoja" id="hoja-mensaje" hidden>
+    <div class="hoja__panel" role="dialog" aria-modal="true" aria-labelledby="t-mensaje">
+      <div class="hoja__cabecera">
+        <h2 id="t-mensaje">Escríbele a WAMAD</h2>
+        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+      </div>
+
+      <form id="form-mensaje" novalidate>
+        <p class="texto-suave">Tu equipo WAMAD te responde por aquí mismo.</p>
+        <div class="campo">
+          <label for="tema">Tema</label>
+          <select id="tema">
+            <option>Sobre el requerimiento</option>
+            <option>Sobre un documento</option>
+            <option>Otra consulta</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensaje">Tu mensaje</label>
+          <textarea id="mensaje" placeholder="Por ejemplo: ¿el certificado de matrícula puede ser digital?"></textarea>
+          <span class="error" id="error-mensaje" hidden>Escribe tu mensaje antes de enviarlo.</span>
+        </div>
+        <button type="submit" class="boton">Enviar mensaje</button>
+      </form>
+
+      <div id="mensaje-ok" hidden tabindex="-1" style="text-align:center;padding:12px 0 4px">
+        <div class="confirmacion__icono" aria-hidden="true">✓</div>
+        <h3 style="font-size:19px">¡Listo! Recibimos tu mensaje</h3>
+        <p class="texto-suave" style="margin-top:6px">Tu equipo WAMAD te responderá pronto.</p>
+        <p class="texto-suave" style="font-size:13px;margin-top:6px">(Muestra: no se envió ningún dato.)</p>
+        <button type="button" class="boton" data-cerrar style="margin-top:18px">Volver</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
