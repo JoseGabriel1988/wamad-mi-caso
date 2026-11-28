@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mi caso · WAMAD (muestra)</title>
+  <title>Ruta WAMAD · Mi caso (muestra)</title>
   <meta name="description" content="Muestra navegable de Mi caso, la app de seguimiento de casos de WAMAD. Datos ficticios.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0f5257">
@@ -15,12 +15,156 @@
     <header class="encabezado">
       <div class="monograma" aria-hidden="true">WM</div>
       <div>
-        <div class="encabezado__titulo">Mi caso</div>
-        <div class="encabezado__sub">WAMAD · Extranjería en Barcelona</div>
+        <div class="encabezado__titulo" id="enc-titulo">Mi caso</div>
+        <div class="encabezado__sub" id="enc-sub">WAMAD · Extranjería en Barcelona</div>
       </div>
     </header>
 
     <main class="contenido" id="contenido" tabindex="-1">
+
+      <!-- ===================== 0. RUTA WAMAD (entrada pública) ===================== -->
+      <section class="pantalla" id="pantalla-ruta" data-pantalla="ruta" aria-label="Descubre tu Ruta WAMAD">
+
+        <!-- Portada -->
+        <div class="vista" data-vista="portada">
+          <div class="portada">
+            <div class="monograma monograma--grande monograma--claro" aria-hidden="true">WM</div>
+            <p class="portada__antetitulo">Descubre tu Ruta WAMAD</p>
+            <h1 class="portada__titular" tabindex="-1">Tu visa no es un trámite. Es una estrategia.</h1>
+            <p class="portada__sub">Responde 6 preguntas y descubre tu Ruta WAMAD gratis.</p>
+            <button type="button" class="boton boton--claro" id="ruta-empezar">Descubrir mi ruta</button>
+            <p class="portada__nota">Toma menos de 2 minutos · Sin compromiso</p>
+          </div>
+          <ul class="beneficios">
+            <li><span class="beneficios__icono" aria-hidden="true">1</span><span><strong>La vía que mejor se ajusta a ti</strong>, según tu situación y lo que buscas.</span></li>
+            <li><span class="beneficios__icono" aria-hidden="true">2</span><span><strong>Los 4 pasos de WAMAD</strong> aplicados a tu caso.</span></li>
+            <li><span class="beneficios__icono" aria-hidden="true">3</span><span><strong>Plazos aproximados</strong> para que planifiques con calma.</span></li>
+          </ul>
+        </div>
+
+        <!-- Test -->
+        <div class="vista" data-vista="pregunta" hidden>
+          <div class="progreso">
+            <div class="progreso__texto"><span id="progreso-texto">Pregunta 1 de 6</span></div>
+            <div class="progreso__barra" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-labelledby="progreso-texto">
+              <div class="progreso__relleno" id="progreso-relleno"></div>
+            </div>
+          </div>
+          <h1 class="pregunta" id="pregunta-titulo" tabindex="-1"></h1>
+          <div class="opciones" id="pregunta-opciones" role="group" aria-labelledby="pregunta-titulo"></div>
+          <button type="button" class="enlace-atras" id="ruta-atras">← Atrás</button>
+        </div>
+
+        <!-- Resultado parcial -->
+        <div class="vista" data-vista="resultado" hidden>
+          <div>
+            <p class="antetitulo">Tu ruta probable</p>
+            <h1 class="saludo" id="via-nombre" tabindex="-1"></h1>
+            <p class="saludo__sub" id="via-resumen"></p>
+          </div>
+
+          <div class="aviso-orientativo" role="note">
+            <strong>Resultado orientativo.</strong> No reemplaza una consulta con tu abogada.
+          </div>
+
+          <section class="tarjeta" aria-labelledby="t-porque">
+            <h2 class="titulo-seccion" id="t-porque">Por qué te la sugerimos</h2>
+            <ul class="porque" id="via-porque"></ul>
+            <p class="nota-via" id="via-notas"></p>
+          </section>
+
+          <section aria-labelledby="t-pasos-ruta">
+            <h2 class="titulo-seccion" id="t-pasos-ruta">Tu ruta en los 4 pasos de WAMAD</h2>
+            <ol class="pasos" id="via-pasos"></ol>
+          </section>
+
+          <section class="tarjeta" aria-labelledby="t-tiempo">
+            <h2 class="titulo-seccion" id="t-tiempo">Línea de tiempo aproximada</h2>
+            <ol class="fases" id="via-fases"></ol>
+            <p class="total">Total estimado: <strong id="via-total"></strong></p>
+            <p class="texto-suave" id="via-urgencia" style="font-size:15px;margin-top:8px"></p>
+          </section>
+
+          <div class="bloqueo">
+            <p><strong>¿Quieres la ruta completa?</strong> Documentos, plazos y los 3 errores más comunes en tu vía.</p>
+            <button type="button" class="boton" id="ruta-ir-correo">Recibir mi ruta completa gratis</button>
+          </div>
+          <button type="button" class="enlace-atras" id="ruta-reiniciar">Volver a empezar el test</button>
+        </div>
+
+        <!-- Captura de correo -->
+        <div class="vista" data-vista="correo" hidden>
+          <div>
+            <p class="antetitulo">Gratis</p>
+            <h1 class="saludo" tabindex="-1">Te enviamos tu Ruta WAMAD completa</h1>
+            <p class="saludo__sub">Documentos, plazos y los 3 errores más comunes en tu vía: <strong id="correo-via"></strong>.</p>
+          </div>
+
+          <form class="tarjeta" id="form-ruta" novalidate>
+            <div class="campo" style="margin-top:0">
+              <label for="ruta-nombre">Tu nombre</label>
+              <input type="text" id="ruta-nombre" autocomplete="off" placeholder="Por ejemplo: Camila">
+              <span class="error" id="error-nombre" hidden>Escribe tu nombre.</span>
+            </div>
+            <div class="campo">
+              <label for="ruta-email">Tu correo</label>
+              <input type="email" id="ruta-email" autocomplete="off" inputmode="email" placeholder="tucorreo@ejemplo.com">
+              <span class="error" id="error-email" hidden>Escribe un correo válido.</span>
+            </div>
+            <div class="casilla">
+              <input type="checkbox" id="ruta-privacidad">
+              <label for="ruta-privacidad">Acepto la <button type="button" class="enlace" id="ver-privacidad" aria-expanded="false" aria-controls="privacidad-texto">política de privacidad</button> y quiero recibir mi Ruta WAMAD por correo.</label>
+            </div>
+            <div class="privacidad" id="privacidad-texto" hidden>
+              <strong>Política de privacidad (texto de muestra).</strong> En la versión real, aquí se explica quién trata tus datos, para qué se usan (enviarte tu ruta y, si quieres, información de WAMAD), cuánto tiempo se guardan y cómo puedes darte de baja en cualquier momento. En esta muestra no se envía ni se guarda ningún dato.
+            </div>
+            <span class="error" id="error-privacidad" hidden>Para enviarte tu ruta, necesitamos que aceptes la política de privacidad.</span>
+            <button type="submit" class="boton" style="margin-top:18px">Enviarme mi ruta</button>
+          </form>
+          <button type="button" class="enlace-atras" id="correo-atras">← Volver a mi resultado</button>
+        </div>
+
+        <!-- Confirmación + vista previa + cierre -->
+        <div class="vista" data-vista="listo" hidden>
+          <div class="tarjeta confirmacion">
+            <div class="confirmacion__icono" aria-hidden="true">✓</div>
+            <h1 style="font-size:22px" tabindex="-1">Revisa tu correo</h1>
+            <p>Te enviamos tu Ruta WAMAD a <strong id="listo-email"></strong>.</p>
+            <p class="texto-suave" style="font-size:13px">(Muestra: no se envió ni se guardó ningún dato.)</p>
+          </div>
+
+          <section aria-labelledby="t-vista-previa">
+            <h2 class="titulo-seccion" id="t-vista-previa">Así se vería tu correo</h2>
+            <article class="correo">
+              <div class="correo__cabecera">
+                <div class="monograma" aria-hidden="true">WM</div>
+                <div>
+                  <div class="correo__de">WAMAD</div>
+                  <div class="correo__asunto" id="correo-asunto"></div>
+                </div>
+              </div>
+              <div class="correo__cuerpo">
+                <p id="correo-saludo"></p>
+                <p>Esta es tu Ruta WAMAD. Guárdala: te va a servir para planificar cada paso.</p>
+                <h3>Documentos que vas a necesitar</h3>
+                <ul id="correo-documentos"></ul>
+                <h3>Plazos aproximados</h3>
+                <ul id="correo-plazos"></ul>
+                <h3>Los 3 errores más comunes en tu vía</h3>
+                <ol id="correo-errores"></ol>
+                <p>¿Quieres que revisemos tu caso? Agenda tu consulta estratégica y definimos juntos tu estrategia.</p>
+                <p class="correo__firma">Tu equipo WAMAD</p>
+                <p class="correo__legal">Resultado orientativo. No reemplaza una consulta con tu abogada.</p>
+              </div>
+            </article>
+          </section>
+
+          <div>
+            <a class="boton" href="#consultoria">Agenda tu consulta estratégica</a>
+            <p style="text-align:center;margin-top:14px"><a class="enlace" href="#inicio">Ver cómo acompañamos tu caso</a></p>
+          </div>
+        </div>
+      </section>
 
       <!-- ===================== 1. INICIO ===================== -->
       <section class="pantalla" id="pantalla-inicio" data-pantalla="inicio" aria-labelledby="t-inicio">
@@ -294,7 +438,7 @@
         </div>
       </section>
 
-      <footer class="pie">Muestra con datos ficticios</footer>
+      <footer class="pie">Muestra con datos ficticios<span class="pie__volver"> · <a href="#ruta">Ver entrada pública</a></span></footer>
     </main>
 
     <nav class="nav" aria-label="Navegación principal">
@@ -353,6 +497,7 @@
     </div>
   </div>
 
+  <script src="ruta.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
