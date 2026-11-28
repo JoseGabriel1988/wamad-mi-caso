@@ -194,10 +194,20 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function verVista(nombre) {
+  // En escritorio, el resultado y el formulario de correo se ven lado a lado.
+  var escritorio = window.matchMedia("(min-width: 1025px)");
+  var vistaActual = "portada";
+  var DOBLE = ["resultado", "correo"];
+
+  function verVista(nombre, sinMover) {
+    vistaActual = nombre;
+    var doble = escritorio.matches && DOBLE.indexOf(nombre) !== -1;
+    seccion.classList.toggle("ruta-doble", doble);
     seccion.querySelectorAll(".vista").forEach(function (v) {
-      v.hidden = v.getAttribute("data-vista") !== nombre;
+      var n = v.getAttribute("data-vista");
+      v.hidden = !(n === nombre || (doble && DOBLE.indexOf(n) !== -1));
     });
+    if (sinMover) return;
     contenido.scrollTop = 0;
     var h1 = seccion.querySelector('[data-vista="' + nombre + '"] h1');
     if (h1) h1.focus({ preventScroll: true });
@@ -269,6 +279,7 @@
     });
     $("via-total").textContent = via.total;
     $("via-urgencia").textContent = via.urgencia;
+    $("correo-via").textContent = via.nombre;
     verVista("resultado");
   }
 
@@ -349,6 +360,12 @@
   });
   $("correo-atras").addEventListener("click", function () { verVista("resultado"); });
   $("ruta-reiniciar").addEventListener("click", reiniciar);
+
+  function alCambiarTamano() {
+    if (DOBLE.indexOf(vistaActual) !== -1 && !seccion.hidden) verVista(vistaActual, true);
+  }
+  if (escritorio.addEventListener) escritorio.addEventListener("change", alCambiarTamano);
+  else if (escritorio.addListener) escritorio.addListener(alCambiarTamano);
 
   window.Ruta = { reiniciar: reiniciar, calcularVia: calcularVia };
 })();

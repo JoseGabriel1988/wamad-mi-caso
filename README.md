@@ -11,6 +11,13 @@ Es solo para presentar: **todos los datos son ficticios** y no hay ninguna conex
 2. **Mi caso** (cliente): Inicio, Requerimiento, Glosario y Consultoría.
    Desde el pie de Mi caso puedes volver a la entrada pública.
 
+## Tamaños de pantalla
+
+- **Celular** (hasta 600 px): una columna y barra de navegación inferior.
+- **Tablet** (601 a 1024 px): columna centrada más ancha y barra inferior.
+- **Escritorio** (1025 px o más): portada a dos columnas, resultado y formulario lado a lado,
+  y en Mi caso menú lateral con contenido de hasta 900 px.
+
 ## Cómo verla
 
 - **En tu computador:** abre `index.html` con doble clic. No hace falta instalar nada.
