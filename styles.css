@@ -67,7 +67,7 @@ button, input, textarea { font: inherit; color: inherit; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* ---------- Marco tipo teléfono ---------- */
+/* ---------- Estructura (celular primero; tablet y escritorio al final) ---------- */
 .app {
   display: flex;
   flex-direction: column;
@@ -77,24 +77,6 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--color-fondo);
 }
 
-@media (min-width: 600px) {
-  body {
-    background: var(--color-fondo-exterior);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    min-height: 100%;
-    height: auto;
-  }
-  .app {
-    width: 400px;
-    height: min(860px, calc(100vh - 48px));
-    border-radius: 36px;
-    overflow: hidden;
-    box-shadow: 0 0 0 10px #1f2a2c, 0 24px 60px rgba(0, 0, 0, 0.25);
-  }
-}
 
 /* ---------- Encabezado ---------- */
 .encabezado {
@@ -409,9 +391,9 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 @keyframes subir { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hoja__panel { animation: none; } }
-@media (min-width: 600px) {
+@media (min-width: 601px) {
   .hoja { align-items: center; }
-  .hoja__panel { border-radius: 22px; }
+  .hoja__panel { max-width: 480px; border-radius: 22px; padding: 24px; }
 }
 .hoja__cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .hoja__cabecera h2 { font-size: 19px; }
@@ -644,3 +626,199 @@ h1[tabindex="-1"]:focus { outline: none; }
 .correo__cuerpo ul, .correo__cuerpo ol { padding-left: 20px; display: grid; gap: 4px; }
 .correo__firma { font-weight: 700; }
 .correo__legal { font-size: 12px; color: var(--color-texto-suave); border-top: 1px solid var(--color-borde); padding-top: 10px; }
+
+/* =========================================================
+   Portada: bloque visual de los 4 pasos (solo escritorio)
+   ========================================================= */
+.hero__visual { display: none; }
+.hero__visual-titulo {
+  font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-acento-texto); margin-bottom: 18px;
+}
+.ruta-visual { list-style: none; padding: 0; position: relative; }
+.ruta-visual__paso { position: relative; display: flex; gap: 16px; align-items: flex-start; padding-bottom: 22px; }
+.ruta-visual__paso:last-child { padding-bottom: 0; }
+.ruta-visual__paso::before {
+  content: ""; position: absolute; left: 21px; top: 44px; bottom: 2px;
+  width: 2px; background: var(--color-borde);
+}
+.ruta-visual__paso:last-child::before { display: none; }
+.ruta-visual__num {
+  flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--color-borde); background: var(--color-superficie);
+  font-weight: 800; color: var(--color-texto-suave);
+}
+.ruta-visual__paso--activo .ruta-visual__num {
+  background: var(--color-principal); border-color: var(--color-principal);
+  color: var(--color-sobre-principal); box-shadow: 0 0 0 6px var(--color-principal-suave);
+}
+.ruta-visual__paso strong { display: block; font-size: 17px; margin-top: 2px; }
+.ruta-visual__paso strong + span { display: block; font-size: 15px; color: var(--color-texto-suave); }
+
+/* =========================================================
+   TABLET (601 px a 1024 px)
+   ========================================================= */
+@media (min-width: 601px) {
+  .contenido { padding: 32px 32px 8px; }
+  .encabezado { padding: 16px 32px; }
+
+  /* Columna centrada de ancho cómodo */
+  .pantalla, .pie { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .pantalla > * + *, .vista > * + * { margin-top: 24px; }
+
+  .saludo { font-size: 28px; }
+  .portada { padding: 36px 32px 28px; }
+  .portada__titular { font-size: 36px; }
+  .portada .boton { max-width: 360px; }
+  .portada__nota { text-align: left; }
+  .beneficios { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .beneficios li { flex-direction: column; gap: 8px; }
+
+  .pregunta { font-size: 28px; }
+  #pantalla-inicio .pasos { grid-template-columns: 1fr 1fr; }
+  .horarios { grid-template-columns: repeat(3, minmax(0, 140px)); }
+
+  /* Barra inferior: ítems centrados, sin estirarse de más */
+  .nav { grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; }
+  .nav__item { font-size: 13px; }
+}
+
+/* =========================================================
+   ESCRITORIO (1025 px o más)
+   ========================================================= */
+@media (min-width: 1025px) {
+  /* --- Mi caso: menú lateral --- */
+  .app {
+    display: grid;
+    grid-template-columns: 264px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "enc main" "nav main";
+  }
+  .encabezado {
+    grid-area: enc;
+    padding: 24px 20px 20px;
+    background: var(--color-superficie);
+    border-bottom: none;
+    border-right: 1px solid var(--color-borde);
+  }
+  .contenido { grid-area: main; padding: 40px 48px 8px; }
+  .nav {
+    grid-area: nav;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
+    padding: 8px 12px 24px;
+    border-top: none;
+    border-right: 1px solid var(--color-borde);
+  }
+  .nav__item {
+    flex-direction: row; gap: 12px;
+    min-height: 48px; padding: 10px 14px;
+    font-size: 16px;
+  }
+  .nav__item:hover { background: var(--color-superficie-suave); color: var(--color-texto); }
+  .nav__item[aria-current="page"]:hover { background: var(--color-principal-suave); color: var(--color-principal); }
+
+  .pantalla, .pie { max-width: 900px; }
+  .saludo { font-size: 32px; }
+
+  /* Botones de Mi caso: ancho natural en vez de toda la fila */
+  #pantalla-requerimiento .boton,
+  #pantalla-glosario .boton,
+  #agenda .boton { max-width: 420px; }
+  #pantalla-glosario > .boton { margin-left: 0; }
+
+  /* Inicio: plan y aviso lado a lado; los 4 pasos en fila */
+  #pantalla-inicio {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  #pantalla-inicio.activa { display: grid; }
+  #pantalla-inicio > * + * { margin-top: 0; }
+  #pantalla-inicio > div:first-child,
+  #pantalla-inicio > section { grid-column: 1 / -1; }
+  #pantalla-inicio .aviso { height: 100%; align-items: center; }
+  #pantalla-inicio .pasos { grid-template-columns: repeat(4, 1fr); }
+  #pantalla-inicio .paso { flex-direction: column; align-items: flex-start; height: 100%; }
+
+  /* Requerimiento: línea de tiempo con más aire */
+  #pantalla-requerimiento .linea,
+  #pantalla-requerimiento .plazo { max-width: 760px; }
+  /* Texto de ayuda alineado bajo su botón */
+  #abrir-mensaje + p,
+  #ayuda-horario { max-width: 420px; }
+
+  /* Glosario a dos columnas */
+  .glosario { grid-template-columns: 1fr 1fr; align-items: start; }
+
+  /* Consultoría */
+  #pantalla-consultoria .tarjeta { max-width: 640px; }
+  .horarios { grid-template-columns: repeat(3, minmax(0, 150px)); }
+
+  /* --- Ruta WAMAD: página completa, sin menú lateral --- */
+  .app.modo-ruta {
+    grid-template-columns: 1fr;
+    grid-template-areas: "enc" "main";
+  }
+  .app.modo-ruta .encabezado {
+    padding: 16px max(48px, calc((100% - 1200px) / 2));
+    border-right: none;
+    border-bottom: 1px solid var(--color-borde);
+  }
+  .app.modo-ruta .pantalla,
+  .app.modo-ruta .pie { max-width: 1200px; }
+
+  /* Portada a dos columnas */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    background: var(--color-principal);
+    border-radius: 28px;
+    padding: 64px;
+    min-height: min(560px, calc(100vh - 220px));
+  }
+  .portada { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+  .portada__titular { font-size: 52px; line-height: 1.08; }
+  .portada__sub { font-size: 20px; }
+  .portada .boton { width: auto; display: inline-flex; padding: 16px 36px; }
+  .hero__visual {
+    display: block;
+    background: var(--color-fondo);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  }
+  .beneficios { margin-top: 32px; padding: 0 8px; }
+  .beneficios li { flex-direction: row; font-size: 16px; }
+
+  /* Test centrado, ancho cómodo de lectura */
+  [data-vista="pregunta"] { max-width: 640px; margin: 24px auto 0; }
+
+  /* Resultado a la izquierda, formulario a la derecha */
+  #pantalla-ruta.activa.ruta-doble {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 40px;
+    align-items: start;
+  }
+  #pantalla-ruta.ruta-doble > .vista { margin-top: 0; }
+  #pantalla-ruta.ruta-doble [data-vista="resultado"] { grid-column: 1; grid-row: 1; }
+  #pantalla-ruta.ruta-doble [data-vista="correo"] {
+    grid-column: 2; grid-row: 1;
+    position: sticky; top: 0;
+    background: var(--color-superficie-suave);
+    border-radius: 22px;
+    padding: 28px;
+  }
+  #pantalla-ruta.ruta-doble [data-vista="correo"] .saludo { font-size: 24px; }
+  #pantalla-ruta.ruta-doble .bloqueo,
+  #pantalla-ruta.ruta-doble #correo-atras { display: none; }
+  #via-pasos { grid-template-columns: 1fr 1fr; }
+
+  /* Confirmación + vista previa del correo */
+  [data-vista="listo"] { max-width: 720px; margin: 0 auto; }
+  [data-vista="listo"] .boton { max-width: 420px; margin-left: auto; margin-right: auto; }
+}
