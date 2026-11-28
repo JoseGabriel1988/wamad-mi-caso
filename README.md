@@ -4,6 +4,13 @@ Muestra navegable de **«Mi caso»**, la app de seguimiento de casos de WAMAD.
 Es solo para presentar: **todos los datos son ficticios** y no hay ninguna conexión externa
 (no se envía ni se guarda nada).
 
+## Recorrido
+
+1. **Descubre tu Ruta WAMAD** (entrada pública): test de 6 preguntas, resultado orientativo,
+   captura de correo simulada y vista previa del correo.
+2. **Mi caso** (cliente): Inicio, Requerimiento, Glosario y Consultoría.
+   Desde el pie de Mi caso puedes volver a la entrada pública.
+
 ## Cómo verla
 
 - **En tu computador:** abre `index.html` con doble clic. No hace falta instalar nada.
@@ -19,10 +26,13 @@ Es solo para presentar: **todos los datos son ficticios** y no hay ninguna conex
 
 ## Archivos
 
-- `index.html`: las 4 pantallas (Inicio, Requerimiento, Glosario, Consultoría).
+- `index.html`: la entrada pública «Descubre tu Ruta WAMAD» y las 4 pantallas de Mi caso
+  (Inicio, Requerimiento, Glosario, Consultoría).
 - `styles.css`: estilos. **Los colores están todos en `:root`, al inicio del archivo**,
   para cambiarlos fácilmente por los de la marca real.
 - `app.js`: navegación, formulario de mensaje y agenda (todo simulado).
+- `ruta.js`: test de 6 preguntas, reglas que sugieren la vía, captura de correo simulada
+  y vista previa del correo. Para cambiar textos, vías o reglas, edita este archivo.
 
 Las fechas se calculan a partir del día en que se abre la muestra, así el requerimiento
 siempre aparece venciendo en 10 días.

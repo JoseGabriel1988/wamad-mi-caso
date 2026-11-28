@@ -3,7 +3,10 @@
 (function () {
   "use strict";
 
-  var PANTALLAS = ["inicio", "requerimiento", "glosario", "consultoria"];
+  var PANTALLAS = ["ruta", "inicio", "requerimiento", "glosario", "consultoria"];
+  var app = document.querySelector(".app");
+  var encTitulo = document.getElementById("enc-titulo");
+  var encSub = document.getElementById("enc-sub");
 
   /* ---------- Fechas ficticias relativas a hoy ----------
      Así la muestra siempre dice "vence en 10 días", se abra el día que se abra. */
@@ -26,7 +29,12 @@
   var contenido = document.getElementById("contenido");
 
   function mostrar(nombre, enfocar) {
-    if (PANTALLAS.indexOf(nombre) === -1) nombre = "inicio";
+    if (PANTALLAS.indexOf(nombre) === -1) nombre = "ruta";
+    var esRuta = nombre === "ruta";
+    app.classList.toggle("modo-ruta", esRuta);
+    encTitulo.textContent = esRuta ? "Ruta WAMAD" : "Mi caso";
+    encSub.textContent = esRuta ? "Estrategia migratoria · Barcelona" : "WAMAD · Extranjería en Barcelona";
+    if (esRuta && window.Ruta) window.Ruta.reiniciar();
     var hojaAbierta = document.getElementById("hoja-mensaje");
     if (hojaAbierta) hojaAbierta.hidden = true;
     document.querySelectorAll(".pantalla").forEach(function (p) {
@@ -41,7 +49,7 @@
   }
 
   function rutaActual() {
-    return (location.hash || "#inicio").slice(1);
+    return (location.hash || "#ruta").slice(1);
   }
 
   window.addEventListener("hashchange", function () { mostrar(rutaActual(), true); });
